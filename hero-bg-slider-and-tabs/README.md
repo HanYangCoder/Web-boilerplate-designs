@@ -5,10 +5,7 @@
 - Provide screenshots / demos
 - Host online if possible
 
-<video width="900" autoplay muted loop playsinline>
-  <source src="assets/demo-new.mp4" type="video/mp4">
-</video>
-
+[Watch Demo](assets/demo-new.mp4)
 
 Credits
 Sample video from - https://www.youtube.com/watch?v=U_OexTUIyik
