@@ -1,0 +1,273 @@
+/* ======= Hero Carousel ======= */
+/* Wrapper — aspect-ratio trick preserves height */
+.hc-wrapper {
+    position: relative;
+    width: 100%;
+    background: #0d0d0d;
+    overflow: hidden;
+    outline: none;
+}
+/* Aspect ratio spacer */
+.hc-wrapper::before {
+    content: '';
+    display: block;
+    /* padding-top: 50%;   adjust for desired hero height */
+    height: calc(100vh - 98px);
+}
+/* Track fills the wrapper absolutely */
+.hc-track {
+    position: absolute;
+    inset: 0;
+}
+/* ---- Individual Slides ---- */
+.hc-slide {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center center;
+    opacity: 0;
+    transition: opacity 0.85s cubic-bezier(.4,0,.2,1);
+    pointer-events: none;
+    will-change: opacity;
+}
+.hc-slide--active {
+    opacity: 1;
+    pointer-events: auto;
+    z-index: 1;
+}
+/* Dark gradient overlay for text legibility */
+.hc-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+            180deg,
+            rgba(0,0,0,0.2) 0%,
+            rgba(0,0,0,0.2) 10%,
+            transparent 30%,
+            transparent 70%,
+            #000 100%
+        ),
+        linear-gradient(
+            270deg,transparent -.66%,
+            rgba(0,0,0,.5)
+        );
+}
+/* ---- Slide Content ---- */
+.hc-content {
+    position: absolute;
+    bottom: 72px;       /* sits above the 52px bar with some breathing room */
+    left: 68px;
+    max-width: 66.667%;
+    color: #fff;
+}
+.hc-wrapper .hc-category {
+    display: inline-block;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: #F01725;
+    margin-bottom: 10px;
+}
+.hc-heading {
+    margin: 0 0 14px;
+    font-size: 52px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #fff;
+}
+.hc-wrapper .hc-subheading {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin: 0;
+    font-size: 20px;
+    line-height: 1.2;
+    color: rgba(255,255,255,.85);
+    border-left: 2px solid #F01725;
+    padding-left: 16px;
+}
+.hc-slide .hc-subheading {
+    margin-bottom: 53px;
+}
+.hc-subheading-bar {
+    display: none;
+}
+/* Content fade-up on slide enter */
+@keyframes hcFadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+.hc-slide--active .hc-content {
+    animation: hcFadeUp .65s .1s ease both;
+}
+/* ---- Bottom Bar ---- */
+.hc-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 10;
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+    padding: 0 0 40px;
+}
+/* ---- Tabs (bottom-left) ---- */
+.hc-tabs {
+    display: flex;
+    align-items: stretch;
+    padding-left: 68px;
+    gap: 40px;
+}
+.hc-tab {
+    background: transparent;
+    border: none;
+    border-top: 2px solid transparent;
+    border-radius: 0;
+    color: rgba(255,255,255,.42);
+    font-size: 16px;
+    line-height: 1.5;
+    font-weight: 500;
+    padding: 0;
+    min-width: 80px;
+    text-align: left;
+    cursor: pointer;
+    transition: color .22s, border-color .22s;
+    white-space: nowrap;
+}
+button.hc-tab:hover {
+    color: rgba(255,255,255,.80);
+    background: transparent;
+    border-top-color: transparent;
+}
+.hc-wrapper .hc-tab--active {
+    color: #fff;
+    border-top-color: #F01725;
+}
+/* ---- Controls (bottom-right) ---- */
+.hc-controls {
+    display: flex;
+    align-items: center;
+    padding-right: 68px;
+    gap: 8px;
+}
+.hc-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    background: #2e2e38;
+    border: none;
+    color: rgba(255,255,255,.65);
+    cursor: pointer;
+    border-radius: 50%;
+    transition: color .2s, background .2s;
+}
+.hc-btn svg {
+    width: 24px;
+    height: 24px;
+    display: block;
+    flex-shrink: 0;
+    fill: #fff;
+}
+.hc-btn:hover {
+    color: #fff;
+    background: rgba(255,255,255,.14);
+}
+.hc-btn:focus-visible {
+    outline: 2px solid #F01725;
+    outline-offset: 2px;
+}
+.hc-btn svg rect {
+    fill: #fff;
+}
+.hc-btn:focus {
+    background: #2e2e38;
+}
+.hc-tabs .hc-tab:focus {
+    background: transparent;
+    border-color: #F01725 !important;
+}
+
+/* Semitech updates, w/ video */
+.hc-slide {
+    position: relative;
+    overflow: hidden;
+}
+.hc-bg-video,
+.hc-bg-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+.hc-bg-video {
+    object-fit: cover;
+}
+.hc-bg-image {
+    background-size: cover;
+    background-position: center;
+}
+.hc-slide--active {
+    height: calc(100vh - 98px);
+}
+
+@media screen and (max-width: 1024px) {
+    .hc-wrapper .hc-content {
+        max-width: 75%;
+    }
+    .hc-wrapper .hc-heading {
+        font-size: 40px;
+    }
+    .hc-wrapper .hc-tab {
+        font-size: 14px;
+    }
+    .hc-slide .hc-content {
+        left: 40px;
+    }
+    .hc-wrapper .hc-tabs {
+        padding-left: 40px;
+    }
+    .hc-wrapper .hc-controls {
+        padding-right: 40px;
+    }
+}
+@media screen and (max-width: 768px) {
+    .hc-wrapper::before {
+        padding-top: 80vh;
+        height: 80vh;
+    }
+    .hc-tab             { font-size: 11px; padding: 0 10px; }
+    .hc-controls        { padding-right: 10px; }
+}
+@media screen and (max-width: 767px) {
+    .hc-slide .hc-content {
+        max-width: 100%;
+        left: 0;
+        padding: 0 20px;
+    }
+    .hc-wrapper .hc-heading {
+        font-size: 36px;
+    }
+    .hc-slide .hc-subheading {
+        font-size: 14px;
+        margin-bottom: 25px;
+    }
+    .hc-wrapper .hc-tabs {
+        display: none;
+    }
+    .hc-wrapper .hc-controls {
+        padding-right: 0px;
+    }
+    .hc-wrapper .hc-bar {
+        padding: 0 20px 20px;
+    }
+}
+@media screen and (max-width: 480px) {
+    .hc-tabs            { padding-left: 3%; }
+    .hc-tab             { font-size: 10px; padding: 0 7px; }
+    .hc-heading         { font-size: 1.15rem; }
+}
